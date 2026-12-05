@@ -1,0 +1,94 @@
+{
+  "formatVersion": "0.1-draft",
+  "graphRev": "example-1",
+  "pinouts": [
+    {
+      "pinoutId": "pin-conn-2",
+      "symbolLibId": "Connector_Generic:Conn_01x02",
+      "footprintLibId": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+      "symbolPins": [
+        { "pinNumber": "1", "pinName": "Pin_1", "electricalType": "passive" },
+        { "pinNumber": "2", "pinName": "Pin_2", "electricalType": "passive" }
+      ],
+      "footprintPadNumbers": ["1", "2"]
+    },
+    {
+      "pinoutId": "pin-passive-2",
+      "symbolLibId": "Device:R",
+      "footprintLibId": "Resistor_SMD:R_0603_1608Metric",
+      "symbolPins": [
+        { "pinNumber": "1", "pinName": "~", "electricalType": "passive" },
+        { "pinNumber": "2", "pinName": "~", "electricalType": "passive" }
+      ],
+      "footprintPadNumbers": ["1", "2"]
+    },
+    {
+      "pinoutId": "pin-cap-2",
+      "symbolLibId": "Device:C",
+      "footprintLibId": "Capacitor_SMD:C_0603_1608Metric",
+      "symbolPins": [
+        { "pinNumber": "1", "pinName": "~", "electricalType": "passive" },
+        { "pinNumber": "2", "pinName": "~", "electricalType": "passive" }
+      ],
+      "footprintPadNumbers": ["1", "2"]
+    }
+  ],
+  "parts": [
+    {
+      "elementId": "part-j1",
+      "refDes": "J1",
+      "value": "Conn_01x02",
+      "kicadUuid": "00000000-0000-4000-8000-000000000001",
+      "pinoutId": "pin-conn-2"
+    },
+    {
+      "elementId": "part-r1",
+      "refDes": "R1",
+      "value": "10k",
+      "kicadUuid": "00000000-0000-4000-8000-000000000002",
+      "pinoutId": "pin-passive-2"
+    },
+    {
+      "elementId": "part-c1",
+      "refDes": "C1",
+      "value": "15.9n",
+      "kicadUuid": "00000000-0000-4000-8000-000000000003",
+      "pinoutId": "pin-cap-2"
+    },
+    {
+      "elementId": "part-j2",
+      "refDes": "J2",
+      "value": "Conn_01x02",
+      "kicadUuid": "00000000-0000-4000-8000-000000000004",
+      "pinoutId": "pin-conn-2"
+    }
+  ],
+  "nets": [
+    {
+      "elementId": "net-in",
+      "netName": "IN",
+      "pins": [
+        { "partId": "part-j1", "pinNumber": "1" },
+        { "partId": "part-r1", "pinNumber": "1" }
+      ]
+    },
+    {
+      "elementId": "net-out",
+      "netName": "OUT",
+      "pins": [
+        { "partId": "part-r1", "pinNumber": "2" },
+        { "partId": "part-c1", "pinNumber": "1" },
+        { "partId": "part-j2", "pinNumber": "1" }
+      ]
+    },
+    {
+      "elementId": "net-gnd",
+      "netName": "GND",
+      "pins": [
+        { "partId": "part-j1", "pinNumber": "2" },
+        { "partId": "part-c1", "pinNumber": "2" },
+        { "partId": "part-j2", "pinNumber": "2" }
+      ]
+    }
+  ]
+}

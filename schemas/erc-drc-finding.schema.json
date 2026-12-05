@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Copperleaf ERC/DRC finding report (draft)",
+  "description": "Draft. A finding report is produced only by the headless kicad-cli run as a separate process: `sch erc --format json --severity-all` on the root schematic, and `pcb drc --format json --severity-all` on the board, adding `--schematic-parity` only when the matching schematic is present. Excluded items (excluded true) are kept, with their comment, but are not counted as failures. Unconnected items and schematic-parity errors are their own categories. A missing or empty report is a failure, never a pass. A result is stale when graphRev or kicadCliVersion differs from the current values.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "findings"
+  ],
+  "properties": {
+    "findings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Finding"
+      }
+    }
+  },
+  "$defs": {
+    "Finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "analysisKind",
+        "graphRev",
+        "kicadCliVersion",
+        "severity",
+        "checkType",
+        "findingCategory",
+        "componentRefs",
+        "pinNumbers"
+      ],
+      "properties": {
+        "analysisKind": {
+          "type": "string",
+          "enum": [
+            "ercCheck",
+            "drcCheck"
+          ]
+        },
+        "graphRev": {
+          "type": "string"
+        },
+        "kicadCliVersion": {
+          "description": "For example \"10.0.8\".",
+          "type": "string"
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "info",
+            "warning",
+            "error"
+          ]
+        },
+        "checkType": {
+          "description": "The kicad-cli JSON \"type\" value.",
+          "type": "string"
+        },
+        "findingCategory": {
+          "type": "string",
+          "enum": [
+            "violation",
+            "unconnected",
+            "schematicParity"
+          ]
+        },
+        "componentRefs": {
+          "description": "Symbol or footprint references. May be empty.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "pinNumbers": {
+          "description": "May be empty.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excluded": {
+          "type": "boolean",
+          "default": false
+        },
+        "commentText": {
+          "type": "string"
+        },
+        "sheetPath": {
+          "type": "string"
+        },
+        "finding": {
+          "description": "The general check-finding record.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ruleId",
+            "severity",
+            "elementId",
+            "messageText"
+          ],
+          "properties": {
+            "ruleId": {
+              "type": "string"
+            },
+            "severity": {
+              "type": "string",
+              "enum": [
+                "info",
+                "warning",
+                "error"
+              ]
+            },
+            "elementId": {
+              "type": "string"
+            },
+            "messageText": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "analysisKind": "ercCheck",
+      "graphRev": "example-1",
+      "kicadCliVersion": "10.0.8",
+      "severity": "warning",
+      "checkType": "lib_symbol_issues",
+      "findingCategory": "violation",
+      "componentRefs": [
+        "R1"
+      ],
+      "pinNumbers": [],
+      "excluded": false
+    },
+    {
+      "analysisKind": "ercCheck",
+      "graphRev": "example-1",
+      "kicadCliVersion": "10.0.8",
+      "severity": "warning",
+      "checkType": "lib_symbol_mismatch",
+      "findingCategory": "violation",
+      "componentRefs": [
+        "C1"
+      ],
+      "pinNumbers": [],
+      "excluded": true,
+      "commentText": "placed symbol differs from the library copy; accepted for this illustration"
+    }
+  ]
+}

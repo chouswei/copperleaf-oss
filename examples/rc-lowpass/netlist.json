@@ -1,0 +1,29 @@
+{
+  "graphRev": "example-1",
+  "source": "graph",
+  "nets": [
+    {
+      "name": "IN",
+      "members": [
+        { "ref": "J1", "pin": "1" },
+        { "ref": "R1", "pin": "1" }
+      ]
+    },
+    {
+      "name": "OUT",
+      "members": [
+        { "ref": "R1", "pin": "2" },
+        { "ref": "C1", "pin": "1" },
+        { "ref": "J2", "pin": "1" }
+      ]
+    },
+    {
+      "name": "GND",
+      "members": [
+        { "ref": "J1", "pin": "2" },
+        { "ref": "C1", "pin": "2" },
+        { "ref": "J2", "pin": "2" }
+      ]
+    }
+  ]
+}

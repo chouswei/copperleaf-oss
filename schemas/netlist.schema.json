@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Copperleaf netlist view (draft)",
+  "description": "Draft. The connectivity view used to compare the graph with a kicad-cli netlist export. Connectivity is the partition of member pins into nets. Two views match when the two partitions are equal as sets of member sets. Auto-generated net names (those starting \"Net-(\" or \"unconnected-(\") are matched by membership only. References starting with \"#\" (power and virtual symbols) are left out of both sides. The kicad-cli export format used is kicadsexpr (`sch export netlist --format kicadsexpr` on the root schematic). KiCad token details are inferred from documentation and not yet tested against real output.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["graphRev", "source", "nets"],
+  "properties": {
+    "graphRev": { "type": "string" },
+    "source": {
+      "type": "string",
+      "enum": ["graph", "kicad-cli-export"]
+    },
+    "nets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["members"],
+        "properties": {
+          "name": { "type": "string" },
+          "members": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["ref", "pin"],
+              "properties": {
+                "ref": { "type": "string" },
+                "pin": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

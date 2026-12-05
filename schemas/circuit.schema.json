@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Copperleaf circuit graph (draft)",
+  "description": "Draft. Layout geometry (schematic wires, board tracks, zones) is not part of this draft. A part's pins come from its pinout entry.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["formatVersion", "graphRev", "pinouts", "parts", "nets"],
+  "properties": {
+    "formatVersion": { "type": "string" },
+    "graphRev": { "type": "string" },
+    "pinouts": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/PinoutLibraryEntry" }
+    },
+    "parts": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Part" }
+    },
+    "nets": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Net" }
+    }
+  },
+  "$defs": {
+    "LibraryPin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pinNumber", "pinName", "electricalType"],
+      "properties": {
+        "pinNumber": { "type": "string" },
+        "pinName": { "type": "string" },
+        "electricalType": {
+          "type": "string",
+          "enum": [
+            "input",
+            "output",
+            "bidirectional",
+            "power_in",
+            "power_out",
+            "passive",
+            "open_collector",
+            "no_connect",
+            "unspecified"
+          ]
+        }
+      }
+    },
+    "PinoutLibraryEntry": {
+      "description": "One entry per symbol+footprint pair. Shared and referenced by parts, not copied.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pinoutId", "symbolLibId", "footprintLibId", "symbolPins", "footprintPadNumbers"],
+      "properties": {
+        "pinoutId": { "type": "string" },
+        "symbolLibId": {
+          "description": "KiCad symbol lib_id.",
+          "type": "string"
+        },
+        "footprintLibId": {
+          "description": "KiCad footprint id.",
+          "type": "string"
+        },
+        "symbolPins": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/LibraryPin" }
+        },
+        "footprintPadNumbers": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "Part": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["elementId", "refDes", "value", "kicadUuid", "pinoutId"],
+      "properties": {
+        "elementId": { "type": "string" },
+        "refDes": { "type": "string" },
+        "value": { "type": "string" },
+        "mpn": { "type": "string" },
+        "kicadUuid": { "type": "string", "format": "uuid" },
+        "pinoutId": {
+          "description": "Reference to an entry in pinouts.",
+          "type": "string"
+        }
+      }
+    },
+    "PinRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["partId", "pinNumber"],
+      "properties": {
+        "partId": { "type": "string" },
+        "pinNumber": { "type": "string" }
+      }
+    },
+    "Net": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["elementId", "netName", "pins"],
+      "properties": {
+        "elementId": { "type": "string" },
+        "netName": { "type": "string" },
+        "pins": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/PinRef" }
+        }
+      }
+    }
+  }
+}

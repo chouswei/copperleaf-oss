@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Copperleaf snapshot manifest (draft)",
+  "description": "Draft. The manifest.json of a snapshot. A snapshot is four parts at one graphRev: (1) graph.ndjson: deterministic JSON Lines, one element, link, requirement or record per line, lines sorted by stable id, object keys sorted inside each line, UTF-8, newline only; (2) project/: a KiCad project tree equal to the projection at that graphRev; (3) bom.csv; (4) manifest.json. Large result and render bytes are never inlined: the graph holds a pointer, a byte count and a sha256, not the bytes, so restoring cannot bring those bytes back. Any single committed snapshot file must stay under 52428800 bytes (50 MiB); export refuses a file at or above it. Import checks formatVersion and checksums and lands as a proposal; it never overwrites silently. Export then import is lossless for elements, links, requirements and records. Open point: how the sha256 of the project tree is computed is not yet fixed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["formatVersion", "graphRev", "files"],
+  "properties": {
+    "formatVersion": { "type": "string" },
+    "graphRev": { "type": "string" },
+    "files": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["graph.ndjson", "project", "bom.csv"],
+      "properties": {
+        "graph.ndjson": { "$ref": "#/$defs/FileDigest" },
+        "project": { "$ref": "#/$defs/FileDigest" },
+        "bom.csv": { "$ref": "#/$defs/FileDigest" }
+      }
+    }
+  },
+  "$defs": {
+    "FileDigest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sha256"],
+      "properties": {
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    }
+  }
+}
