@@ -68,4 +68,4 @@ Issues are welcome at https://github.com/chouswei/copperleaf-oss (this repositor
 
 ## Operator
 
-Operated by systemirage, a solo developer in Taiwan. Site: inkmirage.xyz
+Operated by SysteMirage, a solo developer in Taiwan. Site: inkmirage.xyz
