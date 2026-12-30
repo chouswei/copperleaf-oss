@@ -64,7 +64,7 @@ playbooks/
 
 ## Contributing
 
-Issues are welcome at https://github.com/chouswei/copperleaf-oss (this repository). Comments on the formats and the open questions are the most useful. There is no promise of a response time, and no promise that a suggestion will be taken up.
+Issues are welcome at https://github.com/sysci-labs/copperleaf-oss (this repository). Comments on the formats and the open questions are the most useful. There is no promise of a response time, and no promise that a suggestion will be taken up.
 
 ## Operator
 
